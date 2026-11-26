@@ -11,6 +11,22 @@
 
 There's a CLI (`jira issue ...`) and an interactive TUI (`jira tui --project PROJ`). Both are self-explanatory via `--help` / the in-app `?` help — see **[docs/features.md](docs/features.md)** for the full feature overview and TUI keyboard shortcuts.
 
+## Why?
+
+Jira CLI started as a way to bootstrap projects with issues, epics, and milestones from
+the terminal. It combines a scriptable Jira CLI with a keyboard-driven TUI for daily work.
+The TUI also supports GitHub Issues, GitHub Projects, and GitLab Issues through provider
+adapters. A timeline view brings Jira epics and GitHub or GitLab milestones into the same
+planning interface. Features and supported actions vary by provider.
+
+### Similar tools
+
+- [JiraTUI](https://github.com/whyisdifficult/jiratui) also uses Python, Click, and Textual
+  and offers both a CLI and a TUI. It focuses on Jira, including Jira Data Center, and
+  supports features such as attachments and worklogs. Jira CLI instead focuses on a shared
+  interface across trackers and a timeline for planning; it does not yet cover all of
+  JiraTUI's Jira-specific features.
+
 ## Installation
 
 ```powershell
@@ -32,7 +48,7 @@ For screenshots, screencasts, or trying the TUI without Jira credentials, use sy
 jira tui --demo
 ```
 
-GitHub Issues can be browsed read-only in the TUI. Authentication uses `GH_TOKEN`
+GitHub Issues can be browsed and managed in the TUI. Authentication uses `GH_TOKEN`
 or your existing `gh auth login` session, and `-R` works like `gh -R owner/name`:
 
 ```bash
