@@ -118,11 +118,11 @@ uv run jira-cli-qa   # runs ruff + radon + pylint
 
 ```bash
 uv sync --extra docs
-uv run jira-cli-docs        # strict MkDocs build
+uv run jira-cli-docs        # strict Zensical build
 uv run jira-cli-docs-serve  # local preview
 ```
 
-The docs are built with MkDocs Material and mkdocstrings. API pages render Python docstrings directly from `jira_cli`.
+The docs are built with Zensical and mkdocstrings using `zensical.toml`. API pages render Python docstrings directly from `jira_cli`.
 
 ## Additional Docs
 

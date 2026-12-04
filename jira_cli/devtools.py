@@ -18,8 +18,9 @@ def _run(command: Sequence[str]) -> int:
         return int(result.returncode)
     except FileNotFoundError:
         tool = command[0]
+        extra = "docs" if tool == "zensical" else "local-dev"
         print(
-            f"Missing tool '{tool}'. Install local dev extras: uv sync --extra local-dev",
+            f"Missing tool '{tool}'. Install dependencies: uv sync --extra {extra}",
             file=sys.stderr,
         )
         return 127
@@ -54,10 +55,10 @@ def run_qa() -> None:
 
 
 def run_docs() -> None:
-    """Build the MkDocs documentation site."""
-    raise SystemExit(_run(["mkdocs", "build", "--strict"]))
+    """Build the Zensical documentation site."""
+    raise SystemExit(_run(["zensical", "build", "--strict"]))
 
 
 def run_docs_serve() -> None:
-    """Serve the MkDocs documentation site locally."""
-    raise SystemExit(_run(["mkdocs", "serve"]))
+    """Serve the Zensical documentation site locally."""
+    raise SystemExit(_run(["zensical", "serve"]))

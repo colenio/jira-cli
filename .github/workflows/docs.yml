@@ -6,7 +6,10 @@ on:
       - main
     paths:
       - "docs/**"
-      - "mkdocs.yml"
+      - "jira_cli/**"
+      - "zensical.toml"
+      - "pyproject.toml"
+      - "uv.lock"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -33,7 +36,7 @@ jobs:
         run: uv sync --frozen --extra docs
 
       - name: Build documentation
-        run: uv run mkdocs build --strict
+        run: uv run --frozen jira-cli-docs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
